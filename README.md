@@ -1,109 +1,62 @@
-<!-- markdownlint-disable MD030 -->
+<div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/static/img/langflow-logo-color-blue-bg.svg">
-  <img src="./docs/static/img/langflow-logo-color-black-solid.svg" alt="Langflow logo">
-</picture>
+# OpsPilot
+### AI-Powered Engineering Operations Copilot
 
-[![Release Notes](https://img.shields.io/github/release/langflow-ai/langflow?style=flat-square)](https://github.com/langflow-ai/langflow/releases)
-[![PyPI - License](https://img.shields.io/badge/license-MIT-orange)](https://opensource.org/licenses/MIT)
-[![PyPI - Downloads](https://img.shields.io/pypi/dm/langflow?style=flat-square)](https://pypistats.org/packages/langflow)
-[![Twitter](https://img.shields.io/twitter/url/https/twitter.com/langflow-ai.svg?style=social&label=Follow%20%40Langflow)](https://twitter.com/langflow_ai)
-[![YouTube Channel](https://img.shields.io/badge/Subscribe-red?logo=youtube&logoColor=white)](https://www.youtube.com/@Langflow)
-[![Discord Server](https://img.shields.io/discord/1116803230643527710?logo=discord&style=social&label=Join)](https://discord.gg/EqksyE2EX9)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/langflow-ai/langflow)
+Intelligent investigation. Connected workflows. Reliable operations.
 
-[Langflow](https://langflow.org) is a powerful platform for building and deploying AI-powered agents and workflows. It provides developers with both a visual authoring experience and built-in API and MCP servers that turn every workflow into a tool that can be integrated into applications built on any framework or stack. Langflow comes with batteries included and supports all major LLMs, vector databases and a growing library of AI tools.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Langflow](https://img.shields.io/badge/Langflow-625BF6?style=for-the-badge)
+![MCP](https://img.shields.io/badge/MCP-000000?style=for-the-badge)
+![RAG](https://img.shields.io/badge/RAG-7C3AED?style=for-the-badge)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-## ✨ Highlight features
-
-- **Visual builder interface** to quickly get started and iterate.
-- **Source code access** lets you customize any component using Python.
-- **Interactive playground** to immediately test and refine your flows with step-by-step control.
-- **Multi-agent orchestration** with conversation management and retrieval.
-- **Deploy as an API** or export as JSON for Python apps.
-- **Deploy as an MCP server** and turn your flows into tools for MCP clients.
-- **Observability** with LangSmith, LangFuse and other integrations.
-- **Enterprise-ready** security and scalability.
-
-## 🖥️  Langflow Desktop
-
-Langflow Desktop is the easiest way to get started with Langflow. All dependencies are included, so you don't need to manage Python environments or install packages manually.
-Available for Windows and macOS.
-
-[📥 Download Langflow Desktop](https://www.langflow.org/desktop)
-
-## ⚡️ Quickstart
-
-### Install locally (recommended)
-
-Requires Python 3.11 through 3.14 and [uv](https://docs.astral.sh/uv/getting-started/installation/) (recommended package manager).
-
-#### Install
-
-From a fresh directory, run:
-```shell
-uv pip install langflow -U
-```
-
-The latest Langflow package is installed.
-For more information, see [Install and run the Langflow OSS Python package](https://docs.langflow.org/get-started-installation#install-and-run-the-langflow-oss-python-package).
-
-#### Run
-
-Official release packages and tagged source archives disable automatic login by default. Set `LANGFLOW_SUPERUSER_PASSWORD` before starting Langflow, then sign in with the username `langflow` (or your configured `LANGFLOW_SUPERUSER`). Development branches retain automatic login by default. See [authentication configuration](https://docs.langflow.org/api-keys-and-authentication#start-a-langflow-server-with-authentication-enabled).
-
-To start Langflow, run:
-```shell
-uv run langflow run
-```
-
-Langflow starts at http://127.0.0.1:7860.
-
-That's it! You're ready to build with Langflow! 🎉
-
-## 📦 Other install options
-
-### Run from source
-If you've cloned this repository and want to contribute, run this command from the repository root:
-```shell
-make run_cli
-```
-For more information, see [DEVELOPMENT.md](./DEVELOPMENT.md).
-
-### Docker
-Set and export a strong password before starting the container (Bash):
-```shell
-read -rsp "Langflow administrator password: " LANGFLOW_SUPERUSER_PASSWORD; echo
-export LANGFLOW_SUPERUSER_PASSWORD
-docker run -p 7860:7860 -e LANGFLOW_SUPERUSER_PASSWORD langflowai/langflow:latest
-```
-Langflow is available at http://localhost:7860/. Sign in as `langflow` with the password you entered. Official Docker images require authentication by default.
-If you already have an auto-login installation, follow the [upgrade instructions](https://docs.langflow.org/api-keys-and-authentication#upgrade-from-auto-login) before switching defaults.
-For configuration options, see the [Docker deployment guide](https://docs.langflow.org/deployment-docker).
-
-## 🛡️ Security
-
-For security information, see our [Security Policy](./SECURITY.md).
-
-## 🚀 Deployment
-
-Langflow is completely open source and you can deploy it to all major deployment clouds. To learn how to deploy Langflow, see our [Langflow deployment guides](https://docs.langflow.org/deployment-overview).
-
-## ⭐ Stay up-to-date
-
-Star Langflow on GitHub to be instantly notified of new releases.
-
-![Star Langflow](https://github.com/user-attachments/assets/03168b17-a11d-4b2a-b0f7-c1cce69e5a2c)
-
-## 👋 Contribute
-
-We welcome contributions from developers of all levels. If you'd like to contribute, please check our [contributing guidelines](./CONTRIBUTING.md) and help make Langflow more accessible.
+</div>
 
 ---
 
-[![Star History Chart](https://api.star-history.com/svg?repos=langflow-ai/langflow&type=Timeline)](https://star-history.com/#langflow-ai/langflow&Date)
+## Overview
+OpsPilot is an AI-powered engineering operations project designed to assist software teams with investigating incidents, understanding deployment failures, retrieving operational knowledge and coordinating troubleshooting workflows through intelligent agents.
 
-## ❤️ Contributors
+## Problem Statement
+Engineering teams often need to investigate failures across repositories, CI/CD pipelines, application logs and internal documentation. Finding relevant information manually can slow down troubleshooting and increase operational overhead. OpsPilot aims to bring these sources into a unified, context-aware investigation workflow.
 
-[![langflow contributors](https://contrib.rocks/image?repo=langflow-ai/langflow)](https://github.com/langflow-ai/langflow/graphs/contributors)
+## Objectives
+- Simplify incident investigation and root-cause analysis.
+- Connect engineering tools and operational knowledge through AI agents.
+- Provide context-aware recommendations grounded in relevant evidence.
+- Support controlled automation with human approval for consequential actions.
+
+## Product Design
+| Module | Purpose |
+|---|---|
+| 🤖 AI Agent Orchestration | Coordinate specialized agents for engineering tasks |
+| 🔗 MCP Integration | Connect external tools and services through standardized interfaces |
+| 📚 Retrieval-Augmented Generation | Retrieve relevant documentation, runbooks and engineering context |
+| 🐙 GitHub Integration | Analyze repository information, commits, issues and pull requests |
+| 🚨 Incident Investigation | Inspect logs and failures to identify possible causes |
+| ⚙️ CI/CD Analysis | Investigate unsuccessful builds and deployments |
+| 🧠 Troubleshooting Copilot | Generate evidence-based explanations and remediation suggestions |
+| 🔍 Workflow Observability | Trace agent actions, tool responses and execution outcomes |
+| ✅ Human-in-the-Loop | Require approval before executing consequential operations |
+
+## System Design
+The proposed architecture combines a visual workflow interface with Python-based agent orchestration. MCP tools and external APIs provide access to engineering systems, while a retrieval layer supplies relevant documentation to the language model. Agent responses include supporting evidence and suggested next steps, with human review before operational changes.
+
+## Technology Stack
+- **Frontend:** React, TypeScript
+- **Backend and orchestration:** Python, Langflow
+- **AI:** Large language models, AI agents, RAG
+- **Tool integration:** MCP, GitHub APIs, REST APIs
+- **Retrieval:** Embedding models, vector databases
+- **Development and infrastructure:** Git, Docker
+
+## Target Users
+Software engineers, DevOps engineers, site reliability engineers and engineering operations teams.
+
+---
+
+## Source Attribution & License
+Foundation: [Langflow](https://github.com/langflow-ai/langflow), by the Langflow contributors. Original copyright notices and MIT license are retained. See the [Langflow documentation](https://docs.langflow.org/) for starter setup.
