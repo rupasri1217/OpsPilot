@@ -45,6 +45,52 @@ Engineering teams often need to investigate failures across repositories, CI/CD 
 ## System Design
 The proposed architecture combines a visual workflow interface with Python-based agent orchestration. MCP tools and external APIs provide access to engineering systems, while a retrieval layer supplies relevant documentation to the language model. Agent responses include supporting evidence and suggested next steps, with human review before operational changes.
 
+## Incident Investigation Workflow
+1. A user submits an incident description or failed deployment reference.
+2. The orchestration layer identifies the relevant investigation tools.
+3. GitHub and operational integrations retrieve related pipeline failures, commits and logs.
+4. The RAG pipeline retrieves matching runbooks and engineering documentation.
+5. Specialized agents analyze the collected evidence and identify possible root causes.
+6. The copilot presents findings, confidence limitations and suggested remediation steps.
+7. Consequential actions require human approval before execution.
+
+## Architecture Diagram
+```mermaid
+flowchart TD
+    U[Engineer] --> F[Copilot Interface]
+    F --> O[Langflow Agent Orchestrator]
+    O --> M[MCP Tools]
+    O --> R[RAG Pipeline]
+    M --> G[GitHub / CI-CD APIs]
+    M --> L[Logs and Operational Data]
+    R --> V[(Vector Index)]
+    V --> O
+    G --> O
+    L --> O
+    O --> A[Evidence Analysis and LLM]
+    A --> S[Findings and Recommendations]
+    S --> H[Human Review and Approval]
+```
+
+## Agent Responsibilities
+| Agent | Purpose |
+|---|---|
+| Investigation Agent | Collect relevant incident information |
+| Repository Agent | Examine commits, issues and pull requests |
+| Pipeline Agent | Analyze failed builds and deployment context |
+| Knowledge Agent | Retrieve relevant runbooks and documentation |
+| Recommendation Agent | Summarize evidence and suggest next steps |
+
+## Practical Use Case
+A team's CI/CD pipeline fails after a code update. Instead of manually checking every log and commit, an engineer provides the failed build reference to OpsPilot. The intended workflow retrieves relevant pipeline information, compares recent changes, searches operational documentation and presents potential causes with supporting evidence. The engineer reviews the recommendations before making any changes.
+
+## Design Principles
+- Evidence-grounded recommendations through RAG
+- Modular agent and tool orchestration
+- Scoped access to engineering integrations
+- Transparent execution traces and human oversight
+- Safe, reviewable remediation rather than uncontrolled automation
+  
 ## Technology Stack
 - **Frontend:** React, TypeScript
 - **Backend and orchestration:** Python, Langflow
